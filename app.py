@@ -686,6 +686,8 @@ def generate_summary(score):
 # --------------------------------------------------
 
 @app.route("/")
+@app.route("/api/index")
+@app.route("/api")
 def home():
     return render_template(
         "index.html",
@@ -694,6 +696,7 @@ def home():
 
 
 @app.route("/analyze", methods=["POST"])
+@app.route("/api/analyze", methods=["POST"])
 def analyze():
 
     data = request.get_json()
@@ -732,6 +735,7 @@ def analyze():
 
 
 @app.route("/download", methods=["POST"])
+@app.route("/api/download", methods=["POST"])
 def download():
 
     data = request.get_json()
@@ -744,6 +748,7 @@ def download():
 # --------------------------------------------------
 
 @app.route("/fix", methods=["POST"])
+@app.route("/api/fix", methods=["POST"])
 def fix_code():
 
     data = request.get_json()
