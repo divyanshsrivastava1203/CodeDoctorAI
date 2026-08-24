@@ -46,11 +46,18 @@ def add_finding(findings, severity, category, line, title,
 # SECURITY ANALYSIS
 # --------------------------------------------------
 
+def is_comment_line(line):
+    s = line.strip()
+    return s.startswith(("//", "#", "/*", "*", "<!--", "--", "rem ")) or (s.startswith("/*") and s.endswith("*/"))
+
 def check_security(code, findings):
 
     lines = code.splitlines()
 
     for num, line in enumerate(lines, 1):
+
+        if is_comment_line(line):
+            continue
 
         lower = line.lower()
 
@@ -60,6 +67,7 @@ def check_security(code, findings):
              "update " in lower or "delete " in lower)
             and ("+" in line or "%" in line or
                  "concat" in lower or "format" in lower)
+            and not is_comment_line(line)
         ):
             add_finding(
                 findings,
@@ -74,10 +82,10 @@ def check_security(code, findings):
         # Hardcoded passwords / API keys
         secret_pattern = (
             r"(password|passwd|api_key|apikey|secret|token)"
-            r"\s*=\s*['\"]"
+            r"\s*=\s*['\"][a-zA-Z0-9_\-]{8,}['\"]"
         )
 
-        if re.search(secret_pattern, lower):
+        if re.search(secret_pattern, lower) and "os.getenv" not in line and "environ" not in line:
 
             add_finding(
                 findings,
@@ -144,10 +152,14 @@ def check_security(code, findings):
 def check_quality(code, findings):
 
     lines = code.splitlines()
+    debug_printed = False
 
     for num, line in enumerate(lines, 1):
 
-        if len(line) > 120:
+        if is_comment_line(line):
+            continue
+
+        if len(line) > 130:
 
             add_finding(
                 findings,
@@ -159,26 +171,28 @@ def check_quality(code, findings):
                 "Break the line into smaller logical sections."
             )
 
-        # Debug prints
+        # Debug prints (flag once per file as minor note)
         if (
-            "print(" in line
-            or "console.log(" in line
-            or "system.out.println(" in line
-            or "printf(" in line
+            ("print(" in line
+             or "console.log(" in line
+             or "system.out.println(" in line
+             or "printf(" in line)
+            and not debug_printed
         ):
 
+            debug_printed = True
             add_finding(
                 findings,
                 "Low",
                 "Code Quality",
                 num,
-                "Debug Output Detected",
-                "Direct console output may be unsuitable for production.",
-                "Use a proper logging framework."
+                "Console Output Detected",
+                "Direct console output is used. Consider logging frameworks in enterprise projects.",
+                "Use structured logging for production libraries."
             )
 
         # TODO
-        if "TODO" in line.upper():
+        if "TODO:" in line:
 
             add_finding(
                 findings,
@@ -515,26 +529,32 @@ def check_general_languages(code, findings, language):
 def check_performance(code, findings):
 
     lines = code.splitlines()
+    loop_stack = 0
+    in_python = "#" in code or "def " in code or ":" in code
 
-    for i, line in enumerate(lines):
+    for i, line in enumerate(lines, 1):
+        if is_comment_line(line):
+            continue
 
-        if re.match(r"^\s*(for|while)\b", line):
+        stripped = line.strip()
 
-            for next_line in lines[i + 1:i + 12]:
+        # Check for loop entry
+        if re.search(r"\b(for|while)\b", stripped) and not stripped.startswith("//") and not stripped.startswith("#"):
+            if loop_stack >= 1:
+                add_finding(
+                    findings,
+                    "Medium",
+                    "Performance",
+                    i,
+                    "Nested Loop (O(N²) Complexity)",
+                    "Nested loop detected, which may cause quadratic time complexity.",
+                    "Optimize using Hash Tables, Two Pointers, or Divide and Conquer."
+                )
+            loop_stack += 1
 
-                if re.match(r"^\s*(for|while)\b", next_line):
-
-                    add_finding(
-                        findings,
-                        "Medium",
-                        "Performance",
-                        i + 1,
-                        "Nested Loop Detected",
-                        "Nested loops may result in O(n²) or worse complexity.",
-                        "Consider optimizing the algorithm using sets, maps or better algorithms."
-                    )
-
-                    break
+        # Check for loop exit in brace languages
+        if "}" in stripped:
+            loop_stack = max(0, loop_stack - stripped.count("}"))
 
 
 # --------------------------------------------------
@@ -972,10 +992,23 @@ def fix_code():
             findings
         )
 
+        fixed_findings = analyze_code(
+            corrected_code,
+            language,
+            True,
+            True,
+            True,
+            True
+        )
+
+        fixed_score = calculate_score(fixed_findings)
+
         return jsonify({
             "success": True,
             "corrected_code": corrected_code,
-            "findings": findings
+            "findings": fixed_findings,
+            "score": fixed_score,
+            "summary": generate_summary(fixed_score)
         })
 
     except Exception as e:

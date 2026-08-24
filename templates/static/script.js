@@ -427,6 +427,12 @@ if (fixButton) {
 
             const sectionEl = document.getElementById("correctedSection");
             sectionEl.style.display = "block";
+
+            if (data.score !== undefined && data.findings !== undefined) {
+                lastReport = data;
+                displayResults(data);
+            }
+
             sectionEl.scrollIntoView({ behavior: "smooth" });
 
         } catch (error) {
@@ -456,6 +462,10 @@ if (applyButton) {
 
         const codeBox = document.getElementById("code");
         codeBox.value = correctedCode;
+
+        if (lastReport) {
+            displayResults(lastReport);
+        }
 
         applyButton.innerText = "✅ Applied to Editor!";
         codeBox.scrollIntoView({ behavior: "smooth" });
