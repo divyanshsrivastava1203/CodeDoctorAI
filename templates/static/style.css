@@ -734,6 +734,111 @@ textarea:focus {
 
 
 /* =====================================================
+   BUTTON CONTAINER & FIX BUTTON
+===================================================== */
+
+.button-container {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.button-container .diagnose-button {
+    flex: 1;
+}
+
+.fix-btn {
+    background: linear-gradient(135deg, #18a383, #0da89c) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(24, 163, 131, 0.3);
+}
+
+.fix-btn:hover {
+    filter: brightness(1.15) !important;
+}
+
+/* =====================================================
+   CORRECTED BOX & VIEWER
+===================================================== */
+
+.corrected-box {
+    margin-top: 25px;
+    background: #06111e;
+    border: 1px solid #1f3b5c;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.corrected-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.corrected-header h3 {
+    margin: 0;
+    color: #20d7b0;
+    font-size: 17px;
+}
+
+.corrected-header small {
+    color: #7b93ae;
+    font-size: 12px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.apply-btn {
+    background: #20d7b0;
+    color: #04121b;
+}
+
+.apply-btn:hover {
+    background: #1bbd9a;
+}
+
+.copy-btn {
+    background: #12243a;
+    color: #d9e8f6;
+    border-color: #29415c;
+}
+
+.copy-btn:hover {
+    background: #1b3554;
+}
+
+.code-viewer {
+    background: #02070e;
+    border: 1px solid #14283f;
+    border-radius: 10px;
+    padding: 16px;
+    overflow-x: auto;
+    max-height: 450px;
+    color: #c9e1f8;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13.5px;
+    line-height: 1.65;
+    white-space: pre;
+}
+
+/* =====================================================
    FOOTER
 ===================================================== */
 

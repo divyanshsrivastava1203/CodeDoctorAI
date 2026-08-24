@@ -395,7 +395,7 @@ if (fixButton) {
         }
 
         fixButton.disabled = true;
-        fixButton.innerText = "🤖 CodeDoctor is fixing...";
+        fixButton.innerText = "⚡ Optimizing & Fixing...";
 
         try {
 
@@ -422,11 +422,12 @@ if (fixButton) {
                 );
             }
 
-            document.getElementById("correctedCode").textContent =
-                data.corrected_code;
+            const correctedEl = document.getElementById("correctedCode");
+            correctedEl.textContent = data.corrected_code;
 
-            document.getElementById("correctedSection").style.display =
-                "block";
+            const sectionEl = document.getElementById("correctedSection");
+            sectionEl.style.display = "block";
+            sectionEl.scrollIntoView({ behavior: "smooth" });
 
         } catch (error) {
 
@@ -435,9 +436,35 @@ if (fixButton) {
         } finally {
 
             fixButton.disabled = false;
-            fixButton.innerText = "🛠️ Fix My Code";
+            fixButton.innerText = "⚡ Fix & Optimize Code (Big O)";
 
         }
+
+    });
+
+}
+
+
+const applyButton = document.getElementById("applyCodeBtn");
+
+if (applyButton) {
+
+    applyButton.addEventListener("click", function () {
+
+        const correctedCode =
+            document.getElementById("correctedCode").textContent;
+
+        const codeBox = document.getElementById("code");
+        codeBox.value = correctedCode;
+
+        applyButton.innerText = "✅ Applied to Editor!";
+        codeBox.scrollIntoView({ behavior: "smooth" });
+
+        setTimeout(function () {
+
+            applyButton.innerText = "📥 Apply to Editor";
+
+        }, 1800);
 
     });
 
@@ -459,8 +486,7 @@ if (copyButton) {
 
         setTimeout(function () {
 
-            copyButton.innerText =
-                "📋 Copy Corrected Code";
+            copyButton.innerText = "📋 Copy Code";
 
         }, 1500);
 

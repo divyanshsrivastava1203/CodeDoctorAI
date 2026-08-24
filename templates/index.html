@@ -205,11 +205,9 @@ int main() {
 
         <button
             id="fixCodeBtn"
-            class="diagnose-button"
+            class="diagnose-button fix-btn"
         >
-
-            🛠️ Fix My Code
-
+            ⚡ Fix & Optimize Code (Big O)
         </button>
 
     </div>
@@ -219,28 +217,27 @@ int main() {
 
     <div
         id="correctedSection"
+        class="corrected-box"
         style="display: none;"
     >
 
-        <h2>
-            ✅ Corrected Code
-        </h2>
+        <div class="corrected-header">
+            <div>
+                <h3>⚡ Big-O Optimized & Fixed Code</h3>
+                <small>Syntax repaired • Indentation formatted • Complexity optimized</small>
+            </div>
 
+            <div class="action-buttons">
+                <button id="applyCodeBtn" class="action-btn apply-btn">
+                    📥 Apply to Editor
+                </button>
+                <button id="copyCodeBtn" class="action-btn copy-btn">
+                    📋 Copy Code
+                </button>
+            </div>
+        </div>
 
-        <button
-            id="copyCodeBtn"
-        >
-
-            📋 Copy Corrected Code
-
-        </button>
-
-
-        <pre>
-
-            <code id="correctedCode"></code>
-
-        </pre>
+        <pre class="code-viewer"><code id="correctedCode"></code></pre>
 
     </div>
 
