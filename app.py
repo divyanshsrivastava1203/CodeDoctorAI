@@ -6,13 +6,13 @@ import json
 from openai import OpenAI
 import os
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 app = Flask(
     __name__,
-    static_folder="templates/static",
+    template_folder=os.path.join(BASE_DIR, "templates"),
+    static_folder=os.path.join(BASE_DIR, "templates", "static"),
     static_url_path="/static"
-)
-client = OpenAI(
-    api_key=os.getenv("OPENAI_API_KEY")
 )
 
 LANGUAGES = [
@@ -628,12 +628,28 @@ Requirements:
 8. Do not use markdown code fences.
 """
 
-    response = client.responses.create(
-        model="gpt-5",
-        input=prompt
-    )
+    api_key = os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        raise ValueError("OPENAI_API_KEY is not configured. Please set the OPENAI_API_KEY environment variable in your Vercel project settings.")
 
-    return response.output_text.strip()
+    client = OpenAI(api_key=api_key)
+
+    try:
+        response = client.chat.completions.create(
+            model="gpt-4o-mini",
+            messages=[
+                {"role": "user", "content": prompt}
+            ]
+        )
+        return response.choices[0].message.content.strip()
+    except Exception:
+        if hasattr(client, "responses"):
+            response = client.responses.create(
+                model="gpt-5",
+                input=prompt
+            )
+            return response.output_text.strip()
+        raise
 def calculate_score(findings):
 
     score = 100
