@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CodeDoctor AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            +
+        </div>
+
+        <span>
+            CodeDoctor <b>AI</b>
+        </span>
+
+    </div>
+
+    <div class="nav-badge">
+        🩺 AI CODE DIAGNOSIS
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-badge">
+        🩺 SMART CODE HEALTH PLATFORM
+    </div>
+
+    <h1>
+        Your Code.
+        <span>Our Diagnosis.</span>
+    </h1>
+
+    <p>
+        Detect bugs, security vulnerabilities,
+        performance issues and code quality problems
+        before they become real problems.
+    </p>
+
+</section>
+
+
+<!-- MAIN -->
+
+<main class="container">
+
+<section class="workspace">
+
+
+<!-- CODE EDITOR -->
+
+<div class="editor-card">
+
+    <div class="editor-header">
+
+        <div>
+
+            <span class="status-dot"></span>
+
+            <strong>
+                Code Diagnosis
+            </strong>
+
+            <small>
+                Paste your source code
+            </small>
+
+        </div>
+
+
+        <!-- LANGUAGE -->
+
+        <select id="language">
+
+            <option value="Python">Python</option>
+
+            <option value="C">C</option>
+
+            <option value="C++">C++</option>
+
+            <option value="Java">Java</option>
+
+            <option value="JavaScript">JavaScript</option>
+
+            <option value="TypeScript">TypeScript</option>
+
+            <option value="C#">C#</option>
+
+            <option value="Go">Go</option>
+
+            <option value="Rust">Rust</option>
+
+            <option value="PHP">PHP</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- CODE INPUT -->
+
+    <textarea id="code"># Paste your code here
+
+#include <stdio.h>
+
+int main() {
+
+    printf("Hello World");
+
+    return 0;
+}</textarea>
+
+
+    <!-- OPTIONS -->
+
+    <div class="options">
+
+        <label>
+
+            <input
+                type="checkbox"
+                id="security"
+                checked
+            >
+
+            🔐 Security
+
+        </label>
+
+
+        <label>
+
+            <input
+                type="checkbox"
+                id="bugs"
+                checked
+            >
+
+            🐛 Bugs
+
+        </label>
+
+
+        <label>
+
+            <input
+                type="checkbox"
+                id="quality"
+                checked
+            >
+
+            🧹 Quality
+
+        </label>
+
+
+        <label>
+
+            <input
+                type="checkbox"
+                id="performance"
+                checked
+            >
+
+            ⚡ Performance
+
+        </label>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="button-container">
+
+        <button
+            class="diagnose-button"
+            onclick="diagnoseCode()"
+        >
+
+            🩺 Diagnose My Code
+
+        </button>
+
+
+        <button
+            id="fixCodeBtn"
+            class="diagnose-button"
+        >
+
+            🛠️ Fix My Code
+
+        </button>
+
+    </div>
+
+
+    <!-- CORRECTED CODE -->
+
+    <div
+        id="correctedSection"
+        style="display: none;"
+    >
+
+        <h2>
+            ✅ Corrected Code
+        </h2>
+
+
+        <button
+            id="copyCodeBtn"
+        >
+
+            📋 Copy Corrected Code
+
+        </button>
+
+
+        <pre>
+
+            <code id="correctedCode"></code>
+
+        </pre>
+
+    </div>
+
+
+</div>
+
+
+<!-- SIDE INFORMATION -->
+
+<div class="info-card">
+
+    <div class="doctor-icon">
+        🩺
+    </div>
+
+
+    <h2>
+        CodeDoctor AI
+    </h2>
+
+
+    <p>
+        Your intelligent coding health assistant.
+    </p>
+
+
+    <div class="feature">
+
+        <strong>
+            🔍 Detect
+        </strong>
+
+        <span>
+            Find vulnerabilities and bugs
+        </span>
+
+    </div>
+
+
+    <div class="feature">
+
+        <strong>
+            💡 Explain
+        </strong>
+
+        <span>
+            Understand what went wrong
+        </span>
+
+    </div>
+
+
+    <div class="feature">
+
+        <strong>
+            🛠 Fix
+        </strong>
+
+        <span>
+            Get corrected code automatically
+        </span>
+
+    </div>
+
+
+    <div class="feature">
+
+        <strong>
+            📊 Score
+        </strong>
+
+        <span>
+            Measure overall code health
+        </span>
+
+    </div>
+
+</div>
+
+
+</section>
+
+
+<!-- RESULTS -->
+
+<section
+    id="results"
+    class="results hidden"
+>
+
+
+    <div class="results-header">
+
+        <div>
+
+            <div class="result-badge">
+                DIAGNOSIS COMPLETE
+            </div>
+
+
+            <h2>
+                Code Health Report
+            </h2>
+
+        </div>
+
+
+        <button
+            class="download-button"
+            onclick="downloadReport()"
+        >
+
+            📥 Download Report
+
+        </button>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="statistics">
+
+
+        <div class="stat-card score-card">
+
+            <small>
+                CODE HEALTH
+            </small>
+
+            <strong id="score">
+                0
+            </strong>
+
+            <span>
+                /100
+            </span>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <small>
+                🔴 CRITICAL
+            </small>
+
+            <strong id="critical">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <small>
+                🟠 HIGH
+            </small>
+
+            <strong id="high">
+                0
+            </strong>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <small>
+                TOTAL ISSUES
+            </small>
+
+            <strong id="total">
+                0
+            </strong>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div
+        id="summary"
+        class="summary"
+    ></div>
+
+
+    <h3>
+        🔍 Diagnosis Results
+    </h3>
+
+
+    <div id="findings"></div>
+
+
+</section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    🩺 CodeDoctor AI
+    • AI-Powered Code Diagnosis & Review
+    • Hackathon Project
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script
+    src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+
+</body>
+
+</html>
