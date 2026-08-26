@@ -3,463 +3,468 @@
 
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>CodeDoctor AI</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeDoctor AI | AI-Powered Code Health Analyzer</title>
+    <meta name="description"
+        content="Professional AI-Powered Code Health Analyzer for C, C++, Java, and Python. Detect bugs, security vulnerabilities, performance flaws, and algorithmic complexity.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-
-<nav class="navbar">
-
-    <div class="logo">
-
-        <div class="logo-icon">
-            +
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">🩺</div>
+            <span>CodeDoctor <b>AI</b></span>
         </div>
-
-        <span>
-            CodeDoctor <b>AI</b>
-        </span>
-
-    </div>
-
-    <div class="nav-badge">
-        🩺 AI CODE DIAGNOSIS
-    </div>
-
-</nav>
-
-
-<!-- HERO -->
-
-<section class="hero">
-
-    <div class="hero-badge">
-        🩺 SMART CODE HEALTH PLATFORM
-    </div>
-
-    <h1>
-        Your Code.
-        <span>Our Diagnosis.</span>
-    </h1>
-
-    <p>
-        Detect bugs, security vulnerabilities,
-        performance issues and code quality problems
-        before they become real problems.
-    </p>
-
-</section>
-
-
-<!-- MAIN -->
-
-<main class="container">
-
-<section class="workspace">
-
-
-<!-- CODE EDITOR -->
-
-<div class="editor-card">
-
-    <div class="editor-header">
-
-        <div>
-
-            <span class="status-dot"></span>
-
-            <strong>
-                Code Diagnosis
-            </strong>
-
-            <small>
-                Paste your source code
-            </small>
-
-        </div>
-
-
-        <!-- LANGUAGE -->
-
-        <select id="language">
-
-            <option value="Python">Python</option>
-
-            <option value="C">C</option>
-
-            <option value="C++">C++</option>
-
-            <option value="Java">Java</option>
-
-            <option value="JavaScript">JavaScript</option>
-
-            <option value="TypeScript">TypeScript</option>
-
-            <option value="C#">C#</option>
-
-            <option value="Go">Go</option>
-
-            <option value="Rust">Rust</option>
-
-            <option value="PHP">PHP</option>
-
-        </select>
-
-    </div>
-
-
-    <!-- CODE INPUT -->
-
-    <textarea id="code"># Paste your code here
-
-#include <stdio.h>
-
-int main() {
-
-    printf("Hello World");
-
-    return 0;
-}</textarea>
-
-
-    <!-- OPTIONS -->
-
-    <div class="options">
-
-        <label>
-
-            <input
-                type="checkbox"
-                id="security"
-                checked
-            >
-
-            🔐 Security
-
-        </label>
-
-
-        <label>
-
-            <input
-                type="checkbox"
-                id="bugs"
-                checked
-            >
-
-            🐛 Bugs
-
-        </label>
-
-
-        <label>
-
-            <input
-                type="checkbox"
-                id="quality"
-                checked
-            >
-
-            🧹 Quality
-
-        </label>
-
-
-        <label>
-
-            <input
-                type="checkbox"
-                id="performance"
-                checked
-            >
-
-            ⚡ Performance
-
-        </label>
-
-    </div>
-
-
-    <!-- BUTTONS -->
-
-    <div class="button-container">
-
-        <button
-            class="diagnose-button"
-            onclick="diagnoseCode()"
-        >
-
-            🩺 Diagnose My Code
-
-        </button>
-
-
-        <button
-            id="fixCodeBtn"
-            class="diagnose-button fix-btn"
-        >
-            ⚡ Fix & Optimize Code (Big O)
-        </button>
-
-    </div>
-
-
-    <!-- CORRECTED CODE -->
-
-    <div
-        id="correctedSection"
-        class="corrected-box"
-        style="display: none;"
-    >
-
-        <div class="corrected-header">
-            <div>
-                <h3>⚡ Big-O Optimized & Fixed Code</h3>
-                <small>Syntax repaired • Indentation formatted • Complexity optimized</small>
+        <div class="nav-right">
+            <div class="supported-langs">
+                <span class="lang-tag">C</span>
+                <span class="lang-tag">C++</span>
+                <span class="lang-tag">Java</span>
+                <span class="lang-tag">Python</span>
             </div>
-
-            <div class="action-buttons">
-                <button id="applyCodeBtn" class="action-btn apply-btn">
-                    📥 Apply to Editor
-                </button>
-                <button id="copyCodeBtn" class="action-btn copy-btn">
-                    📋 Copy Code
-                </button>
+            <div class="nav-badge">
+                <span class="pulse-dot"></span> AI CODE HEALTH PLATFORM
             </div>
         </div>
+    </nav>
 
-        <pre class="code-viewer"><code id="correctedCode"></code></pre>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">
+            ✨ NEXT-GEN STATIC & SEMANTIC CODE AUDITING
+        </div>
+        <h1>
+            Your Code. <span>Our Diagnosis.</span>
+        </h1>
+        <p>
+            Diagnose bugs, security flaws, performance bottlenecks, and Big-O complexity in C, C++, Java, and Python
+            using deep static inspection and OpenAI intelligence.
+        </p>
+    </section>
 
-    </div>
+    <!-- MAIN APP CONTAINER -->
+    <main class="container">
 
+        <!-- WORKSPACE SECTION -->
+        <section class="workspace">
 
-</div>
+            <!-- CODE EDITOR CARD -->
+            <div class="editor-card">
+                <div class="editor-header">
+                    <div class="editor-title-group">
+                        <span class="status-dot"></span>
+                        <strong>Code Health Diagnosis</strong>
+                        <small>Select language, upload or paste source code</small>
+                    </div>
 
+                    <!-- LANGUAGE SELECTOR (STRICTLY C, C++, Java, Python) -->
+                    <div class="lang-selector-group">
+                        <label for="language">Language:</label>
+                        <select id="language" onchange="onLanguageChange()">
+                            <option value="Python" selected>Python</option>
+                            <option value="C">C</option>
+                            <option value="C++">C++</option>
+                            <option value="Java">Java</option>
+                        </select>
+                    </div>
+                </div>
 
-<!-- SIDE INFORMATION -->
+                <!-- FILE DROP / UPLOAD ZONE -->
+                <div class="upload-bar">
+                    <div class="upload-dropzone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                        <span class="upload-icon">📁</span>
+                        <span class="upload-text"><strong>Click to upload</strong> or drag & drop (<code>.py</code>,
+                            <code>.c</code>, <code>.cpp</code>, <code>.java</code>, <code>.txt</code>)</span>
+                        <input type="file" id="fileInput" style="display: none;" accept=".py,.c,.cpp,.h,.hpp,.java,.txt"
+                            onchange="handleFileUpload(event)">
+                    </div>
+                    <div class="quick-samples">
+                        <span class="sample-label">Quick Samples:</span>
+                        <button type="button" class="sample-btn" onclick="loadSample('buggy')">⚠️ Vulnerable
+                            Sample</button>
+                        <button type="button" class="sample-btn" onclick="loadSample('clean')">✨ Clean Sample</button>
+                    </div>
+                </div>
 
-<div class="info-card">
+                <!-- EDITOR TOOLBAR WITH STATS & SCROLL BUTTONS -->
+                <div class="editor-toolbar">
+                    <div class="editor-stats">
+                        <span id="codeStats">Lines: 1 • Chars: 0</span>
+                    </div>
+                    <div class="editor-scroll-actions">
+                        <button type="button" class="scroll-btn" onclick="clearEditor()" title="Clear code editor">
+                            🗑️ Clear
+                        </button>
+                        <button type="button" class="scroll-btn" onclick="scrollEditorTo('top')"
+                            title="Scroll to top of code">
+                            ⬆️ Top
+                        </button>
+                        <button type="button" class="scroll-btn" onclick="scrollEditorTo('bottom')"
+                            title="Scroll to bottom of code">
+                            ⬇️ Bottom
+                        </button>
+                        <button type="button" class="scroll-btn jump-btn" onclick="jumpToActions()"
+                            title="Jump to Analyze button">
+                            ⚡ Jump to Analyze
+                        </button>
+                    </div>
+                </div>
 
-    <div class="doctor-icon">
-        🩺
-    </div>
+                <!-- CODE INPUT AREA WITH LINE NUMBERS & FLOATING SCROLL -->
+                <div class="editor-container" id="editorContainer">
+                    <div class="line-numbers" id="editorLineNumbers">1</div>
+                    <textarea id="code" spellcheck="false" wrap="off"
+                        placeholder="Paste or write your source code here..."></textarea>
 
+                    <!-- FLOATING QUICK SCROLL CONTROLS -->
+                    <div class="floating-scroll-controls" id="floatingScrollControls">
+                        <button type="button" class="floating-scroll-btn" onclick="scrollEditorTo('top')"
+                            title="Scroll to Top">
+                            ▲
+                        </button>
+                        <button type="button" class="floating-scroll-btn" onclick="scrollEditorTo('bottom')"
+                            title="Scroll to Bottom">
+                            ▼
+                        </button>
+                    </div>
+                </div>
 
-    <h2>
-        CodeDoctor AI
-    </h2>
+                <!-- ACTION BUTTONS -->
+                <div class="button-container">
+                    <button id="analyzeBtn" class="diagnose-button" onclick="diagnoseCode()">
+                        🩺 Analyze Code Health
+                    </button>
+                    <button id="fixCodeBtn" class="diagnose-button fix-btn">
+                        ⚡ Fix & Optimize Code (Big-O)
+                    </button>
+                </div>
 
+                <!-- LOADING PROGRESS BOX -->
+                <div id="loadingBox" class="loading-box" style="display: none;">
+                    <div class="loading-header">
+                        <div class="spinner"></div>
+                        <div class="loading-title">
+                            <strong id="loadingStatusText">Analyzing code...</strong>
+                            <small id="loadingSubtext">Initializing static compiler checks</small>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="loadingProgressBar" class="progress-bar-fill"></div>
+                    </div>
+                    <div class="loading-steps">
+                        <div class="step" id="step1">✓ Validating input</div>
+                        <div class="step" id="step2">⚙️ Running static analysis</div>
+                        <div class="step" id="step3">🔒 Scanning security & bugs</div>
+                        <div class="step" id="step4">⏱️ Calculating Big-O complexity</div>
+                        <div class="step" id="step5">🧠 Generating AI diagnosis</div>
+                    </div>
+                </div>
 
-    <p>
-        Your intelligent coding health assistant.
-    </p>
+                <!-- CORRECTED CODE SECTION -->
+                <div id="correctedSection" class="corrected-box" style="display: none;">
+                    <div class="corrected-header">
+                        <div>
+                            <h3>⚡ Optimized & Refactored Code</h3>
+                            <small id="optMeta">Syntax repaired • Indentation standardized • Big-O complexity
+                                optimized</small>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="applyCodeBtn" class="action-btn apply-btn">📥 Apply to Editor</button>
+                            <button id="copyCodeBtn" class="action-btn copy-btn">📋 Copy Code</button>
+                            <button id="downloadCodeBtn" class="action-btn download-btn"
+                                onclick="downloadFixedCode()">💾 Download Code</button>
+                        </div>
+                    </div>
+                    <pre class="code-viewer"><code id="correctedCode"></code></pre>
+                </div>
 
-
-    <div class="feature">
-
-        <strong>
-            🔍 Detect
-        </strong>
-
-        <span>
-            Find vulnerabilities and bugs
-        </span>
-
-    </div>
-
-
-    <div class="feature">
-
-        <strong>
-            💡 Explain
-        </strong>
-
-        <span>
-            Understand what went wrong
-        </span>
-
-    </div>
-
-
-    <div class="feature">
-
-        <strong>
-            🛠 Fix
-        </strong>
-
-        <span>
-            Get corrected code automatically
-        </span>
-
-    </div>
-
-
-    <div class="feature">
-
-        <strong>
-            📊 Score
-        </strong>
-
-        <span>
-            Measure overall code health
-        </span>
-
-    </div>
-
-</div>
-
-
-</section>
-
-
-<!-- RESULTS -->
-
-<section
-    id="results"
-    class="results hidden"
->
-
-
-    <div class="results-header">
-
-        <div>
-
-            <div class="result-badge">
-                DIAGNOSIS COMPLETE
             </div>
 
+            <!-- SIDEBAR INFO CARD -->
+            <div class="info-card">
+                <div class="doctor-badge-wrapper">
+                    <div class="doctor-icon">🩺</div>
+                    <div class="doctor-title">
+                        <h2>CodeDoctor AI</h2>
+                        <span>Code Health Engine</span>
+                    </div>
+                </div>
 
-            <h2>
-                Code Health Report
-            </h2>
+                <p class="info-desc">
+                    Automated multi-stage code auditing platform designed for developers and engineering teams.
+                </p>
 
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feat-icon">🔍</div>
+                        <div class="feat-content">
+                            <strong>Deep Static & AST Analysis</strong>
+                            <span>Catches syntax errors, bare exceptions, memory leaks, and buffer overflows before
+                                runtime.</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feat-icon">🔐</div>
+                        <div class="feat-content">
+                            <strong>Security & Vulnerability Audit</strong>
+                            <span>Detects SQL injection, hardcoded secrets, dangerous commands, and unsafe APIs (CWE
+                                checks).</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feat-icon">⏱️</div>
+                        <div class="feat-content">
+                            <strong>Algorithmic Big-O Complexity</strong>
+                            <span>Estimates worst-case Time & Space complexity ($O(1)$ to $O(N^2)$) and recommends
+                                optimal data structures.</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feat-icon">📊</div>
+                        <div class="feat-content">
+                            <strong>6-Axis Health Scoring</strong>
+                            <span>Comprehensive 0-100 breakdown across Correctness, Security, Performance,
+                                Maintainability, Readability, and Reliability.</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feat-icon">🛠️</div>
+                        <div class="feat-content">
+                            <strong>AI-Powered Remediation</strong>
+                            <span>Provides exact line explanations, reasons why issues matter, and generates
+                                production-ready refactored code.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="safe-execution-notice">
+                    <span>🛡️ Safe Sandboxed Inspection</span>
+                    <small>Code is analyzed statically and semantically without direct host execution.</small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- REPORT RESULTS SECTION -->
+        <section id="results" class="results hidden">
+
+            <div class="results-header">
+                <div class="results-title-group">
+                    <div class="result-badge">
+                        DIAGNOSIS COMPLETE
+                    </div>
+                    <h2>Code Health Report</h2>
+                    <div class="report-meta">
+                        Language: <span id="reportLang" class="lang-pill">Python</span> • Audited by CodeDoctor AI
+                    </div>
+                </div>
+
+                <div class="report-actions">
+                    <button class="download-button" onclick="downloadReport('json')">
+                        📥 Download JSON
+                    </button>
+                    <button class="download-button secondary-download" onclick="downloadReport('md')">
+                        📄 Export Markdown
+                    </button>
+                </div>
+            </div>
+
+            <!-- HEALTH SCORE OVERVIEW & 6 SCORE METERS -->
+            <div class="scores-grid">
+
+                <!-- OVERALL SCORE HERO CARD -->
+                <div class="overall-score-card">
+                    <div class="score-circle-wrapper">
+                        <svg class="score-svg" viewBox="0 0 120 120">
+                            <circle class="score-bg" cx="60" cy="60" r="50"></circle>
+                            <circle id="scoreProgressCircle" class="score-progress" cx="60" cy="60" r="50"></circle>
+                        </svg>
+                        <div class="score-text-group">
+                            <strong id="score">0</strong>
+                            <small>/100</small>
+                        </div>
+                    </div>
+                    <div class="overall-meta">
+                        <div id="scoreGrade" class="score-grade-badge">Assessing...</div>
+                        <p id="summaryText" class="score-summary-text">Detailed evaluation in progress.</p>
+                    </div>
+                </div>
+
+                <!-- 6 DETAILED METRIC CARDS -->
+                <div class="metric-cards-container">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span>🎯 Correctness</span>
+                            <strong id="scoreCorrectness">0%</strong>
+                        </div>
+                        <div class="metric-bar">
+                            <div id="barCorrectness" class="metric-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span>🔒 Security</span>
+                            <strong id="scoreSecurity">0%</strong>
+                        </div>
+                        <div class="metric-bar">
+                            <div id="barSecurity" class="metric-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span>⚡ Performance</span>
+                            <strong id="scorePerformance">0%</strong>
+                        </div>
+                        <div class="metric-bar">
+                            <div id="barPerformance" class="metric-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span>🧹 Maintainability</span>
+                            <strong id="scoreMaintainability">0%</strong>
+                        </div>
+                        <div class="metric-bar">
+                            <div id="barMaintainability" class="metric-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span>📖 Readability</span>
+                            <strong id="scoreReadability">0%</strong>
+                        </div>
+                        <div class="metric-bar">
+                            <div id="barReadability" class="metric-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <span>🛡️ Reliability</span>
+                            <strong id="scoreReliability">0%</strong>
+                        </div>
+                        <div class="metric-bar">
+                            <div id="barReliability" class="metric-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- COMPLEXITY & INSIGHTS CARD -->
+            <div class="insights-grid">
+                <div class="insight-card complexity-card">
+                    <div class="insight-header">
+                        <span class="insight-icon">⏱️</span>
+                        <h3>Algorithmic Complexity</h3>
+                    </div>
+                    <div class="complexity-badges">
+                        <div class="complexity-pill">
+                            <small>Worst-Case Time</small>
+                            <strong id="compTime">O(N)</strong>
+                        </div>
+                        <div class="complexity-pill">
+                            <small>Worst-Case Space</small>
+                            <strong id="compSpace">O(1)</strong>
+                        </div>
+                    </div>
+                    <p id="compExplanation" class="complexity-desc">
+                        Structural complexity evaluated based on loop depth and recursion branches.
+                    </p>
+                </div>
+
+                <div class="insight-card strengths-card">
+                    <div class="insight-header">
+                        <span class="insight-icon">🌟</span>
+                        <h3>Code Strengths</h3>
+                    </div>
+                    <ul id="strengthsList" class="insights-list">
+                        <li>Clean structure followed.</li>
+                    </ul>
+                </div>
+
+                <div class="insight-card recs-card">
+                    <div class="insight-header">
+                        <span class="insight-icon">💡</span>
+                        <h3>Key Recommendations</h3>
+                    </div>
+                    <ul id="recsList" class="insights-list">
+                        <li>Apply suggested optimizations.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ISSUES & DIAGNOSIS SECTION -->
+            <div class="issues-section">
+                <div class="issues-toolbar">
+                    <div class="issues-heading">
+                        <h3>🔍 Detected Issues & Findings (<span id="totalIssuesCount">0</span>)</h3>
+                        <small>Click line badge to inspect problematic code</small>
+                    </div>
+
+                    <!-- SEVERITY FILTERS -->
+                    <div class="severity-filters">
+                        <button class="filter-btn active" data-filter="all" onclick="filterIssues('all')">All (<span
+                                id="countAll">0</span>)</button>
+                        <button class="filter-btn filter-critical" data-filter="critical"
+                            onclick="filterIssues('critical')">🔴 Critical (<span id="countCritical">0</span>)</button>
+                        <button class="filter-btn filter-high" data-filter="high" onclick="filterIssues('high')">🟠 High
+                            (<span id="countHigh">0</span>)</button>
+                        <button class="filter-btn filter-medium" data-filter="medium"
+                            onclick="filterIssues('medium')">🟡 Medium (<span id="countMedium">0</span>)</button>
+                        <button class="filter-btn filter-low" data-filter="low" onclick="filterIssues('low')">🔵 Low
+                            (<span id="countLow">0</span>)</button>
+                        <button class="filter-btn filter-suggestion" data-filter="suggestion"
+                            onclick="filterIssues('suggestion')">💡 Suggestions (<span
+                                id="countSuggestion">0</span>)</button>
+                    </div>
+                </div>
+
+                <!-- FINDINGS CONTAINER -->
+                <div id="findings" class="findings-list"></div>
+            </div>
+
+            <!-- INTERACTIVE ANNOTATED CODE VIEWER -->
+            <div class="annotated-code-section">
+                <div class="annotated-header">
+                    <h3>📍 Annotated Source Code Inspector</h3>
+                    <small>Problematic lines are color-coded by severity</small>
+                </div>
+                <div class="annotated-viewer-wrapper">
+                    <div id="annotatedCodeViewer" class="annotated-code-viewer"></div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <span>🩺 CodeDoctor AI • Professional AI-Powered Code Health Analyzer</span>
+            <span class="footer-note">Built with Python, Flask, Static AST/Compiler Tools & OpenAI</span>
         </div>
+    </footer>
 
-
-        <button
-            class="download-button"
-            onclick="downloadReport()"
-        >
-
-            📥 Download Report
-
-        </button>
-
-    </div>
-
-
-    <!-- STATISTICS -->
-
-    <div class="statistics">
-
-
-        <div class="stat-card score-card">
-
-            <small>
-                CODE HEALTH
-            </small>
-
-            <strong id="score">
-                0
-            </strong>
-
-            <span>
-                /100
-            </span>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <small>
-                🔴 CRITICAL
-            </small>
-
-            <strong id="critical">
-                0
-            </strong>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <small>
-                🟠 HIGH
-            </small>
-
-            <strong id="high">
-                0
-            </strong>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <small>
-                TOTAL ISSUES
-            </small>
-
-            <strong id="total">
-                0
-            </strong>
-
-        </div>
-
-
-    </div>
-
-
-    <!-- SUMMARY -->
-
-    <div
-        id="summary"
-        class="summary"
-    ></div>
-
-
-    <h3>
-        🔍 Diagnosis Results
-    </h3>
-
-
-    <div id="findings"></div>
-
-
-</section>
-
-
-</main>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    🩺 CodeDoctor AI
-    • AI-Powered Code Diagnosis & Review
-    • Hackathon Project
-
-</footer>
-
-
-<!-- JAVASCRIPT -->
-
-<script
-    src="{{ url_for('static', filename='script.js') }}">
-</script>
-
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>
 
